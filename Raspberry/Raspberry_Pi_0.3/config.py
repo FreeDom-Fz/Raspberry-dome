@@ -1,5 +1,11 @@
 # Raspberry Pi Monitoring Controller Configuration
 
+# ==============================
+# 安全说明：SFTP 地址与凭据不再写死，改从环境变量读取。
+# 运行前设置：SFTP_HOST / SFTP_USER / SFTP_PASSWORD
+# ==============================
+import os
+
 # Logger Configuration
 LOG_CONFIG_SCHEDULED = {
     'log_path': '/home/pi/Raspberry_Pi/logs/scheduled_tasks.log',
@@ -40,9 +46,9 @@ READ_DELAY = 1
 SOIL_WET_LEVEL = 0
 SOIL_DRY_LEVEL = 1
 
-# SFTP Configuration
-SERVER_IP = '39.106.159.23'
+# SFTP Configuration（凭据只从环境变量读取）
+SERVER_IP = os.environ.get('SFTP_HOST', 'your-sftp-host')
 SERVER_PORT = 22
-USERNAME = 'root'
-PASSWORD = 'LjJ@0809!12'
+USERNAME = os.environ.get('SFTP_USER', 'your-username')
+PASSWORD = os.environ.get('SFTP_PASSWORD', '')
 REMOTE_DIR = '/ShujuTp/'
