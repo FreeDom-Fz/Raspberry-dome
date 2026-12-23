@@ -97,11 +97,22 @@ pip install adafruit-circuitpython-dht board RPi.GPIO paramiko paho-mqtt
 ```
 
 2. **配置参数**
-编辑 `config.py`，修改以下配置：
+
+传感器与 MQTT 参数直接改 `config.py`。
+
+**SFTP 地址与账号不在代码里**，通过环境变量传入（仓库内不再保存任何凭据）：
+
+```bash
+export SFTP_HOST=your-server-ip
+export SFTP_USER=your-username
+export SFTP_PASSWORD=your-password
+```
+
 - `MQTT_BROKER` / `MQTT_PORT`：MQTT 服务器地址
 - `SOIL_PIN`：土壤湿度传感器 GPIO 引脚
-- `SERVER_IP` / `SERVER_PORT` / `USERNAME` / `PASSWORD`：SFTP 服务器配置
 - `REMOTE_DIR`：照片上传目录
+
+未设置 `SFTP_*` 时程序仍能采集与上报 MQTT，只是照片上传会失败。
 
 3. **创建工作目录**
 ```bash
@@ -146,7 +157,16 @@ CREATE TABLE record (
 python app.py
 ```
 
-服务默认运行在 `http://0.0.0.0:8000`
+服务默认运行在 `http://0.0.0.0:8000`。
+
+若还要跑 `CheShi.py`（拍照入库 + AI 生长分析），需要两个环境变量：
+
+```bash
+export SILICONFLOW_API_KEY=你的硅基流动密钥
+export SERVER_BASE=http://your-server-address
+```
+
+未设置 `SILICONFLOW_API_KEY` 时只跳过 AI 分析，照片入库不受影响。
 
 ## API 接口文档
 
@@ -186,12 +206,23 @@ GET /api/andout
 ```
 通过 MQTT 发送命令给树莓派，等待树莓派采集完成并返回结果。
 
+> ⚠️ 该接口目前没有鉴权，部署到公网前请自行加一层令牌校验，否则任何人都能触发拍照与开关。
+
 ## 技术栈
 
 - **树莓派端**：Python 3.9+、RPi.GPIO、Adafruit DHT、paho-mqtt、paramiko (SFTP)
 - **服务器端**：Flask 2.x、SQLite、paho-mqtt
 - **通信协议**：MQTT（broker.emqx.io 公共服务器）
 - **文件传输**：SFTP
+
+## 安全说明
+
+本仓库不保存任何密码、密钥与主机地址：
+
+- SFTP 凭据走 `SFTP_HOST` / `SFTP_USER` / `SFTP_PASSWORD` 环境变量
+- AI 密钥走 `SILICONFLOW_API_KEY` 环境变量
+- `.env`、`*.local.py`、日志、数据库与 `__pycache__` 已在 `.gitignore` 中排除
+- MQTT 用的是公共 broker（`broker.emqx.io`）与公共主题，勿在生产环境传输敏感数据
 
 ## 版本历史
 
