@@ -1,0 +1,20 @@
+# 本地覆盖配置与环境变量文件，一律不入库
+config.local.py
+*.local.py
+.env
+.env.*
+!.env.example
+secrets.json
+credentials.json
+
+# 运行产物
+__pycache__/
+*.pyc
+logs/
+*.log
+nano.db
+*.db
+*.sqlite3
+
+# 本地图片与上传缓存
+Local_image/

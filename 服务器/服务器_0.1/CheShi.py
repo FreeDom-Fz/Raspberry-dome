@@ -1,3 +1,4 @@
+import os
 import sqlite3
 import paho.mqtt.client as mqtt
 from datetime import datetime
@@ -5,10 +6,15 @@ import requests
 import base64
 
 # -----------------------------------变量准备-----------------------------------------
-# 3. AI大模型配置（硅基流动，和你之前项目一致）
-AI_API_KEY = "sk-qmujjbzwilkmjdmdjtwvlfivvplphusauoudjvrckojyybvt"  # 替换成你的真实KEY
+# 3. AI大模型配置（硅基流动）
+# 安全说明：API Key 与图片服务地址不再写死，改从环境变量读取：
+#   SILICONFLOW_API_KEY / SERVER_BASE
+AI_API_KEY = os.environ.get("SILICONFLOW_API_KEY", "")
 AI_API_URL = "https://api.siliconflow.cn/v1/chat/completions"
 AI_MODEL_NAME = "Pro/moonshotai/Kimi-K2.5"  # 或 deepseek-ai/deepseek-vl-7b-chat
+SERVER_BASE = os.environ.get("SERVER_BASE", "http://your-server-address")
+if not AI_API_KEY:
+    print("⚠️  未设置 SILICONFLOW_API_KEY，AI 分析将不可用（其余流程正常）")
 # -------------------------------------变量准备---------------------------------------
 # 初始化数据库（安全建表）
 def init_db():
@@ -140,7 +146,7 @@ def on_message(client, userdata, msg):
         # 3. 自动生成时间
         shijian = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
         # --------------------ai专场--------------------------------
-        ai = f"http://39.106.159.23/{Tupian}"
+        ai = f"{SERVER_BASE}/{Tupian}"
         resp = requests.get(ai, timeout=30)
         resp.raise_for_status()
         image_base64 = base64.b64encode(resp.content).decode("utf-8")
