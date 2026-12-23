@@ -18,6 +18,11 @@
 
 支持定时自动采集与远程手动采集两种模式，数据可通过 Web 界面查看。
 
+## 目录
+
+[项目介绍](#项目介绍) ・ [系统架构](#系统架构) ・ [功能特性](#功能特性) ・ [项目结构](#项目结构) ・ [硬件清单](#硬件清单) ・ [部署指南](#部署指南) ・ [API 接口文档](#api-接口文档) ・ [技术栈](#技术栈) ・ [安全说明](#安全说明) ・ [版本历史](#版本历史)
+
+---
 ## 系统架构
 
 ```
@@ -233,3 +238,15 @@ GET /api/andout
 ## 许可证
 
 本项目仅供学习与参考使用。
+
+---
+
+<div align="center">
+
+**还做过的东西**
+
+[寻烬工具箱](https://github.com/FreeDom-Fz/xunji-toolbox-flutter) · [校园吸烟 AI 识别](https://github.com/FreeDom-Fz/Campus-Smoking-AI-Recognition-System) · [个人博客](https://freedom-fz.github.io/personal-blog/) · [全部仓库](https://github.com/FreeDom-Fz?tab=repositories)
+
+<sub>周玄 · 寻烬工作室 ・ Raspberry Pi Zero W + DHT11 + MQTT + Flask</sub>
+
+</div>
